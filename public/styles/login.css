@@ -1,0 +1,218 @@
+
+/* ================================
+   GLOBAL STYLES
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --cream: #f7f1e7;
+    --paper: #fffdf8;
+    --terracotta: #b9654b;
+    --terracotta-dark: #99513d;
+    --sage: #87947a;
+    --sage-light: #e9eee3;
+    --text: #463d35;
+    --muted: #93877b;
+    --border: #e9dfd1;
+    --shadow: 0 20px 60px rgba(93, 67, 46, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 10% 15%, #e8dfcb 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #e7d8c8 0, transparent 32%),
+        var(--cream);
+}
+
+
+/* ================================
+   LOGIN CONTAINER
+================================ */
+
+form {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 48px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    background: var(--paper);
+    border: 1px solid rgba(185, 101, 75, 0.15);
+    border-radius: 8px 8px 24px 8px;
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+}
+
+form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+
+    background: linear-gradient(
+        90deg,
+        var(--terracotta),
+        #d6a477,
+        var(--sage)
+    );
+}
+
+
+/* ================================
+   HEADING
+================================ */
+
+form h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.7px;
+    color: #624638;
+    margin-bottom: 8px;
+}
+
+
+/* ================================
+   INPUT GROUPS
+================================ */
+
+#lEmail,
+#lPassword {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+form input {
+    width: 100%;
+    padding: 15px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+
+    background: #fcfaf5;
+    color: var(--text);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+
+    transition: 0.25s ease;
+}
+
+form input::placeholder {
+    color: #aa9d90;
+}
+
+form input:focus {
+    border-color: var(--terracotta);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(185, 101, 75, 0.09);
+}
+
+
+/* ================================
+   LOGIN BUTTON
+================================ */
+
+form button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 16px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--terracotta);
+    color: #fffaf4;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+form button:hover {
+    background: var(--terracotta-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(185, 101, 75, 0.20);
+}
+
+form button:active {
+    transform: translateY(0);
+}
+
+
+/* ================================
+   REGISTER LINK
+================================ */
+
+form p {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+form a {
+    color: var(--terracotta);
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+form a:hover {
+    color: var(--terracotta-dark);
+    text-decoration: underline;
+}
+
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 14px;
+    }
+
+    form {
+        padding: 34px 24px;
+        gap: 19px;
+    }
+
+    form h1 {
+        font-size: 30px;
+    }
+}

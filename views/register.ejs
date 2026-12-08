@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="/styles/register.css">
+</head>
+
+<body>
+
+    <main class="register-container">
+
+        <h1>Create Account</h1>
+        <p>Register to create your personal profile.</p>
+
+        <form action="/register" method="POST">
+
+            <input type="text" name="fullName" placeholder="Full Name" required>
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="password" name="password" placeholder="Password (dont forget the password)" required>
+
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+
+            <input type="date" name="dateOfBirth" required>
+
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <textarea name="bio" placeholder="Tell us about yourself (Optional)" maxlength="300"></textarea>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

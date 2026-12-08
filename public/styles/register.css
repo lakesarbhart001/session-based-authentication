@@ -1,0 +1,186 @@
+/* ================================
+   GLOBAL STYLES
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --cream: #f7f1e7;
+    --paper: #fffdf8;
+    --terracotta: #b9654b;
+    --terracotta-dark: #99513d;
+    --sage: #87947a;
+    --sage-light: #e9eee3;
+    --text: #463d35;
+    --muted: #93877b;
+    --border: #e9dfd1;
+    --shadow: 0 20px 60px rgba(93, 67, 46, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 15%, #e8dfcb 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #e7d8c8 0, transparent 32%),
+        var(--cream);
+}
+
+/* ================================
+   REGISTRATION CONTAINER
+================================ */
+
+.register-container {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    padding: 48px;
+    background: var(--paper);
+    border: 1px solid rgba(185, 101, 75, 0.15);
+    border-radius: 8px 8px 24px 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.register-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg,
+            var(--terracotta),
+            #d6a477,
+            var(--sage));
+}
+
+/* ================================
+   HEADING
+================================ */
+
+.register-container h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.7px;
+    color: #624638;
+    margin-bottom: 9px;
+}
+
+.register-container>p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 32px;
+}
+
+/* ================================
+   FORM
+================================ */
+
+.register-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.register-container input,
+.register-container select,
+.register-container textarea {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: #fcfaf5;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.register-container input::placeholder,
+.register-container textarea::placeholder {
+    color: #aa9d90;
+}
+
+.register-container input:focus,
+.register-container select:focus,
+.register-container textarea:focus {
+    border-color: var(--terracotta);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(185, 101, 75, 0.09);
+}
+
+.register-container select {
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.register-container textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ================================
+   BUTTON
+================================ */
+
+.register-container button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px;
+    border: none;
+    border-radius: 9px;
+    background: var(--terracotta);
+    color: #fffaf4;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.register-container button:hover {
+    background: var(--terracotta-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(185, 101, 75, 0.20);
+}
+
+.register-container button:active {
+    transform: translateY(0);
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 14px;
+        align-items: flex-start;
+    }
+
+    .register-container {
+        padding: 32px 22px;
+    }
+
+    .register-container h1 {
+        font-size: 30px;
+    }
+}
